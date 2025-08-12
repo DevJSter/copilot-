@@ -1,0 +1,120 @@
+{
+  "name": "local-ai-copilot",
+  "displayName": "Local AI Copilot",
+  "description": "Agentic code editing with reasoning and self-improvement via Ollama",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localAI.generateCodeWithReasoning",
+        "title": "Generate Code (Agent Mode)",
+        "category": "Local AI"
+      },
+      {
+        "command": "localAI.agentRefactor",
+        "title": "Agent Refactor",
+        "category": "Local AI"
+      },
+      {
+        "command": "localAI.agentDebug",
+        "title": "Agent Debug & Fix",
+        "category": "Local AI"
+      },
+      {
+        "command": "localAI.explainCode",
+        "title": "Explain Code",
+        "category": "Local AI"
+      },
+      {
+        "command": "localAI.toggleInlineCompletion",
+        "title": "Toggle Inline Completion",
+        "category": "Local AI"
+      },
+      {
+        "command": "localAI.showReasoningPanel",
+        "title": "Show AI Reasoning Panel",
+        "category": "Local AI"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "localAI.generateCodeWithReasoning",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "localAI.agentRefactor",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      },
+      {
+        "command": "localAI.showReasoningPanel",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t"
+      }
+    ],
+    "configuration": {
+      "title": "Local AI Copilot",
+      "properties": {
+        "localAI.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server URL"
+        },
+        "localAI.model": {
+          "type": "string",
+          "default": "codellama:13b-instruct",
+          "description": "AI model to use for code generation"
+        },
+        "localAI.reasoningModel": {
+          "type": "string",
+          "default": "codellama:13b-instruct",
+          "description": "AI model to use for reasoning (can be different from coding model)"
+        },
+        "localAI.inlineCompletionEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inline code completion"
+        },
+        "localAI.temperature": {
+          "type": "number",
+          "default": 0.1,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Temperature for AI responses"
+        },
+        "localAI.reasoningIterations": {
+          "type": "number",
+          "default": 5,
+          "minimum": 3,
+          "maximum": 10,
+          "description": "Number of reasoning iterations for agent mode"
+        },
+        "localAI.showReasoningSteps": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show reasoning steps in real-time"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.4.0"
+  }
+}
